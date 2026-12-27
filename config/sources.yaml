@@ -1,0 +1,8 @@
+version: 1
+rss:
+  - id: github-blog
+    url: https://github.blog/feed/
+    lang: en
+  - id: openai-blog
+    url: https://openai.com/blog/rss.xml
+    lang: en

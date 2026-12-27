@@ -1,0 +1,46 @@
+{
+  "series": "copilot-agent-2026-12",
+  "note": "第1回無料稿の5本。corpus モジュールで混同せず表示する。",
+  "sources": [
+    {
+      "id": "S1",
+      "theme": "Qubot",
+      "episode_hint": 2,
+      "title": "Qubot Season Two — learning loops",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "published": "2026-12-22"
+    },
+    {
+      "id": "S3",
+      "theme": "Copilot Skills",
+      "episode_hint": 5,
+      "title": "Copilot Skills GitHub employees use",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "S5",
+      "theme": "Fusion routing",
+      "episode_hint": 1,
+      "title": "How Copilot Fusion picks a model",
+      "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "S6",
+      "theme": "Copilot Evals",
+      "episode_hint": 3,
+      "title": "How to use evals to make Copilot more effective",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "published": "2026-12-16"
+    },
+    {
+      "id": "S7",
+      "theme": "Fusion energy / bench",
+      "episode_hint": 4,
+      "title": "How Copilot Fusion can save energy on coding agent tasks",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+      "published": "2026-12-15"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# 第3回 Evals — 簡易 graders（親の note_fact_phrase_lint 思想を反映）
+graders:
+  - id: G-LEARN-01
+    name: 学習と再学習の混同
+    fail_pattern: "(再学習|fine-?tun).{0,40}(Qubotの学習ループ|夜間.{0,20}ライブラリ)"
+    hint: "Qubot の学習は運用改善ループ。fine-tune と同一視しない [S1]"
+  - id: G-BENCH-01
+    name: Wh と成功率の混同見出し
+    fail_pattern: "主要結果.*いずれも推定"
+    hint: "成功率は試行結果、Wh は推定 — 第4回ラベル分けを参照 [S7]"
+  - id: G-PROD-01
+    name: 製品混同
+    fail_pattern: "(Qubot).{0,30}(一般向け Copilot Skills と同一|同じ製品)"
+    hint: "[S1] と [S3][S6] は社内事例と顧客向けガイドを混同しない"
+
+stimuli_files:
+  - samples/sample-summary.md

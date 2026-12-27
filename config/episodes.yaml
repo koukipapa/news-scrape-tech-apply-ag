@@ -1,0 +1,30 @@
+# シリーズ第1回〜第5回 ↔ アプリモジュール
+series_title: "AIエージェントはどう進化するのか — GitHub Copilot 公式記事から読む"
+reference_repo: koukipapa/ai-article-collect-generate-ag
+
+episodes:
+  - number: 1
+    title: "GitHub Copilotのいま：Skills・Evals・Fusionの全体像"
+    kind: free
+    modules: [ingest, corpus]
+    seed_ids: [S1, S3, S5, S6, S7]
+  - number: 2
+    title: "エージェントに「学習ループ」を組み込む — Qubotから学ぶ"
+    kind: free
+    modules: [learning_loop, author]
+    primary_seed: S1
+  - number: 3
+    title: "AIエージェントの品質をどう評価するか — Evalsの考え方"
+    kind: free
+    modules: [evals]
+    primary_seed: S6
+  - number: 4
+    title: "ベンチマーク・コスト・エネルギー推定の読み方"
+    kind: free
+    modules: [bench_labels]
+    primary_seed: S7
+  - number: 5
+    title: "個人開発者向け：Skills×評価×改善ループ実践"
+    kind: paid_kit
+    modules: [skills_kit]
+    primary_seeds: [S3, S6]
