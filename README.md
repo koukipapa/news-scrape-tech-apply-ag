@@ -23,6 +23,8 @@
 
 ## クイックスタート
 
+**有料キット（note）再現:** `main` の `beb95a064bdb3ec9b5c09339b9f3c4d273eff43a` 以降で `news-tech eval verify-ep5` が PASS になることを想定しています。Python **3.11+**。
+
 ```bash
 cd news-scrape-tech-apply-ag
 python3 -m venv .venv
