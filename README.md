@@ -17,7 +17,7 @@
 | **2** | Qubot・学習ループ（再学習≠運用改善） | `learning_loop` | 夜間 **検索クエリライブラリ**、週次 **セッションログ → 改善候補**、著者メモ蓄積 |
 | **3** | Evals で品質を評価 | `evals` | stimuli（入力例）と graders（Lint ルール）で **要約・著者文** を採点 |
 | **4** | ベンチ・コスト・Wh 推定の読み方 | `bench_labels` | 数値を **試行結果／推定 Wh／スナップショット日** にラベル分けして表示 |
-| **5** | Skills×Evals 実践キット（有料回相当） | `skills_kit` | `SKILL.md` ひな型、Eval チェック表、1改善サイクル記録を出力 |
+| **5** | Skills×Evals 実践キット | `skills_kit` / `eval verify-ep5` | [無料・第5回](https://note.com/echo_tonari2026/n/nca8ab0c5659b)／[有料・実践キット（980円）](https://note.com/echo_tonari2026/n/nc15480aeb08d) |
 
 詳細: [docs/series-episode-map.md](docs/series-episode-map.md)
 
