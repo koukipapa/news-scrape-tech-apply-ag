@@ -1,14 +1,13 @@
 # ニューススクレイピングと技術を実際に活かすアプリ
 
-英語の技術ニュースを **収集（スクレイピング／RSS）** し、**要約して終わり** にしない。**シリーズ第1回〜第5回**（GitHub Copilot 公式5本 × エージェント運用）で説いた考え方を、そのまま **アプリの機能** に落とし込んだプロトタイプです。
+**一気通貫の収集・応用量産の正本は親リポジトリ** [ai-article-collect-generate-ag](https://github.com/koukipapa/ai-article-collect-generate-ag)（`make scrape` / `docs/08-応用記事一気通貫.md`）です。
 
-親プロジェクト（記事生成パイプライン）との違い:
+本リポジトリは、親で量産した応用記事を **実際に回す運用ループ**（著者ブリーフ・Evals・Skill キット）と、**シリーズ第1〜5回**の機能デモです。
 
-| 親（ai-article-collect-generate-ag） | 本アプリ |
-|--------------------------------------|----------|
-| ソース拘束の記事を生成 | **著者ブリーフ** と **改善ループ** を入力に含める |
-| 新事実追加を抑える監査中心 | **Evals・Skill テンプレ** で **自分の運用** を回す |
-| チャット依存の手直し | **CLI／API** で回数を溜め、次の収集に反映 |
+| 親（応用量産） | 本アプリ |
+|----------------|----------|
+| 大手HP＋GitHub/Zenn/note 収集 → 応用稿最大5本/日 | **著者ブリーフ** と **改善ループ** を蓄積 |
+| `applied-article-writer` + 監査 | **Evals・Skill テンプレ** で手元の品質を回す |
 
 ## シリーズ第1回〜第5回 → 機能対応表
 
@@ -39,17 +38,23 @@ news-tech author add --text "Qubotの学習は fine-tune ではなく PR で回�
 # 第3回: Evals（内蔵 grader で readable 風テキストを検査）
 news-tech eval run --file samples/sample-summary.md
 
+# 第5回有料キット: 検証済み3題材（before=FAIL / after=PASS）
+news-tech eval suites
+news-tech eval verify-ep5   # 6本を一括確認（記事掲載の検証コマンド）
+news-tech eval run --file samples/ep5/weekly-status-before.md --suite weekly-status-st04
+news-tech eval run --file samples/ep5/weekly-status-after.md --suite weekly-status-st04
+
 # 第4回: ベンチ数値のラベル付けデモ
 news-tech bench demo
 
 # 第5回: Skill／Eval テンプレを out/ に生成
 news-tech kit scaffold --slug my-weekly-report
 
-# ダッシュボード（第1回コーパス＋回別ステータス）
+# ダッシュボード（中学生向けツアー＋第1〜5回タブ）
 news-tech serve --port 8780
 ```
 
-ブラウザ: http://127.0.0.1:8780/
+ブラウザ: http://127.0.0.1:8780/ — 「① わかる？」タブに `config/beginner-tour.yaml` の説明があります。コードを直したあとは **serve を再起動** してください。
 
 ## 設定
 

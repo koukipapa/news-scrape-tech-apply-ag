@@ -53,7 +53,10 @@
 **アプリ:**
 
 - `config/graders.yaml` — 例: 学習≠再学習の混同、Wh と成功率の混同、製品混同
-- `news-tech eval run --file …` — テキストを stimuli セットに照らし **PASS/FAIL** と根拠行
+- `config/eval_suites.yaml` — 第5回有料キット用3 suite（正規表現 grader）
+- `news-tech eval run --file …` — デフォルトは `graders.yaml`
+- `news-tech eval run --file … --suite weekly-status-st04` など — suite 別検査
+- `news-tech eval suites` / `news-tech eval verify-ep5` — 一覧と6本一括確認
 - 将来: 生成要約をパイプライン出力から自動投入
 
 ---

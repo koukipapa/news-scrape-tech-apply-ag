@@ -1,0 +1,51 @@
+# 中学生向けツアー — ダッシュボード「わかる？」タブ用（事実の断定はシード／ graders に任せる）
+tagline: 英語ニュースを拾って、AIの記事を“なんとなく”書くのをやめて、ルールで直していく練習場
+
+metaphor:
+  title: 料理に例えると
+  steps:
+    - 第1回: レシピ本を5冊、別の棚に並べる（1冊にまとめない）
+    - 第2回: 自分のメモと「うまくいった検索の言葉」をノートに貼る
+    - 第3回: 赤ペン先生（grader）に要約を見せる
+    - 第4回: 数字のラベル（試合の点数 vs 電気代の推測）を読み分ける
+    - 第5回: 自分用の手順書（Skill）とチェック表のひな型を作る
+
+episodes:
+  - number: 1
+    emoji: "🗺️"
+    one_line: 公式記事5本を、地図のピンとして別々に表示する
+    modules: [ingest, corpus]
+    try_cli: news-tech corpus
+    detail: |
+      RSS で「今日のニュース」を集めつつ、教材として固定の5本（S1,S3,S5,S6,S7）をカード表示します。
+      混ぜて1本のロードマップにしないのがポイント。拾った記事には series_match_hint で「どのピンに近いか」を弱く付けます。
+  - number: 2
+    emoji: "🔁"
+    one_line: モデルを育て直すのではなく、メモと検索を溜めて週次で直す
+    modules: [learning_loop, author]
+    try_cli: news-tech author add --text "あなたの一言メモ"
+    detail: |
+      data/author/brief.ndjson に著者の考え、data/library/queries.ndjson にうまくいった検索式。
+      improve で PR 風の改善メモ（out/improvements-*.md）を出します。自動でモデル学習はしません。
+  - number: 3
+    emoji: "✅"
+    one_line: 要約を stimuli にかけ、graders で PASS/FAIL を決める
+    modules: [evals]
+    try_cli: news-tech eval run --file samples/sample-summary.md
+    detail: |
+      config/graders.yaml が「だめな言い方」を正規表現で検知します。
+      サンプル要約の「主要結果（いずれも推定）」は第4回の読み方と矛盾するので、意図的に FAIL になります。
+  - number: 4
+    emoji: "🏷️"
+    one_line: 成功率＝試合結果、Wh＝推測、とラベルを付けて読む
+    modules: [bench_labels]
+    try_cli: news-tech bench demo
+    detail: |
+      ベンチの数値を再計算しません。GitHub Fusion 記事 [S7] の代表行に metric_kind を付けて、何が実測で何が推定かを区別します。
+  - number: 5
+    emoji: "🧰"
+    one_line: Skill・Eval表・1改善サイクルの空っぽテンプレを out/ に置く
+    modules: [skills_kit]
+    try_cli: news-tech kit scaffold --slug my-task
+    detail: |
+      SKILL.md、チェックリスト、cycle-01 の3ファイル。Copilot向け文言は「例」。Cursor 等へは考え方だけ持っていく、と明記します。

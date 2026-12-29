@@ -38,8 +38,13 @@ def main() -> None:
     p_eval_sub = p_eval.add_subparsers(dest="eval_cmd", required=True)
     p_e_run = p_eval_sub.add_parser("run")
     p_e_run.add_argument("--file", type=Path, required=True)
+    p_e_run.add_argument("--suite", default=None, help="第5回: eval_suites.yaml のキー（例 weekly-status-st04）")
+    p_eval_sub.add_parser("suites", help="第5回: 検証済み suite 一覧")
+    p_eval_sub.add_parser("verify-ep5", help="第5回: samples/ep5 の6本を期待どおり採点するか確認")
 
-    sub.add_parser("bench", help="第4回: ベンチラベルデモ")
+    p_bench = sub.add_parser("bench", help="第4回: ベンチラベルデモ")
+    p_bench_sub = p_bench.add_subparsers(dest="bench_cmd")
+    p_bench_sub.add_parser("demo", help="[S7] 代表行と読み方ガイド")
 
     p_kit = sub.add_parser("kit", help="第5回: Skills キット")
     p_kit_sub = p_kit.add_subparsers(dest="kit_cmd", required=True)
@@ -67,8 +72,15 @@ def main() -> None:
     elif args.cmd == "improve":
         print(learning_loop.suggest_improvements())
     elif args.cmd == "eval":
-        print(json.dumps(evals.run_eval_on_file(args.file), ensure_ascii=False, indent=2))
+        if args.eval_cmd == "suites":
+            print(json.dumps(evals.list_suites(), ensure_ascii=False, indent=2))
+        elif args.eval_cmd == "verify-ep5":
+            print(json.dumps(evals.verify_ep5_fixtures(), ensure_ascii=False, indent=2))
+        else:
+            print(json.dumps(evals.run_eval_on_file(args.file, suite=args.suite), ensure_ascii=False, indent=2))
     elif args.cmd == "bench":
+        if getattr(args, "bench_cmd", None) not in (None, "demo"):
+            p_bench.error("不明な bench サブコマンドです（demo のみ）")
         print(json.dumps(bench_labels.demo_view(), ensure_ascii=False, indent=2))
     elif args.cmd == "kit":
         print(json.dumps(skills_kit.scaffold(args.slug), ensure_ascii=False, indent=2))

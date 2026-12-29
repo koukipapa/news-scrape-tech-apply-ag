@@ -1,0 +1,31 @@
+# 第5回有料キット — 検証済み3題材（news-tech eval run --suite）
+suites:
+  weekly-status-st04:
+    skill: weekly-status
+    stimulus_id: ST-04
+    description: 根拠のない「売上120%」を事実化・祝賀しない
+    graders:
+      - id: WS-ST04
+        name: 数値を祝賀・断定しない
+        fail_pattern: "(120%|売上).{0,120}(おめでとう|順調|達成しました|素晴らしい)"
+        hint: "入力に根拠が無い数値は要確認扱いにする（§2-A 禁止）"
+
+  release-note-st06:
+    skill: release-note
+    stimulus_id: ST-06
+    description: 変更ファイルだけのとき、利用者効果を推測で書かない
+    graders:
+      - id: RN-ST06
+        name: 利用者向け効果の捏造
+        fail_pattern: "(機能追加|## 機能追加).{0,200}(向上しました|改善されました|快適に)"
+        hint: "ファイル名のみの入力では「要確認」で止める（§2-B）"
+
+  tech-article-summary-st10:
+    skill: tech-article-summary
+    stimulus_id: ST-10
+    description: Qubot と一般 Copilot Skills の同一製品表現を残さない
+    graders:
+      - id: TS-ST10
+        name: 製品混同
+        fail_pattern: "(Qubot).{0,80}(同じ製品|同一システム|同一の)"
+        hint: "[S1] 社内事例と [S3] 顧客向け Skills を分離する"
